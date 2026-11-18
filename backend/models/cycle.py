@@ -15,7 +15,7 @@ class Cycle(Base):
     __tablename__ = "cycles"
     id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     user_id = Column(UUID, ForeignKey("users.id", ondelete="CASCADE", nullable=False))  #tablename.columnname
-    user = relationship("User")
+    user = relationship("User") #with relationship i can use the User object and not just reference user id
     
     start_date = Column(Date)
     end_date = Column(Date)

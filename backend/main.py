@@ -1,5 +1,12 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi import Depends
+from sqlalchemy.ext.asyncio import AsyncSession
+from articles import schemas
+from backend.database import get_db
+from models.user import User
+from routers import cycles, user
+from schemas.user import UserCreate
 
 app = FastAPI(title="Luna API", version="0.1.0")
 
@@ -17,4 +24,11 @@ def root():
 @app.get("/health")
 def health_check():
     return {"status": "ok", "service": "luna-api"}
+
+
+
+app.include_router(cycles.router)
+app.include_router(user.router)
+
+
 
