@@ -1,21 +1,25 @@
-from collections.abc import AsyncGenerator
-import uuid, datetime
-from sqlalchemy import Column, String, Text, DateTime, ForeignKey
-from sqlalchemy.dialects.postgresql import UUID
-from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine, async_sessionmaker
-from sqlalchemy.orm import DeclarativeBase, relationship, sessionmaker
-from sqlalchemy import create_engine 
 import os
+from collections.abc import AsyncGenerator
+from pathlib import Path
 
-DATABASE_URL = os.getenv("DATABASE_URL", 
-    "postgresql+asyncpg://postgres:password@localhost:5432/lunadb")
+from dotenv import load_dotenv
+from sqlalchemy.ext.asyncio import (
+    AsyncSession,
+    async_sessionmaker,
+    create_async_engine,
+)
+from sqlalchemy.orm import DeclarativeBase
 
+
+load_dotenv(Path(__file__).resolve().parents[1] / ".env")
+
+DATABASE_URL = os.environ["DATABASE_URL"]
 engine = create_async_engine(DATABASE_URL, echo=True)
-AsyncSessionLocal = sessionmaker(engine, class_=AsyncSession)
+AsyncSessionLocal = async_sessionmaker(engine, expire_on_commit=False)
 
 class Base(DeclarativeBase):
     pass
 
-async def get_db():
+async def get_db() -> AsyncGenerator[AsyncSession, None]:
     async with AsyncSessionLocal() as session:
-        yield session   # FastAPI dependency injection
+        yield session   # FastAPI dependency injection, yields to fastapi endpoint
