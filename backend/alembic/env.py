@@ -5,7 +5,6 @@ from sqlalchemy import pool
 
 from alembic import context
 
-from database import Base
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
@@ -40,7 +39,7 @@ def run_migrations_offline() -> None:
     script output.
 
     """
-    url = config.get_main_option("postgresql+asyncpg://postgres:password@localhost:5432/lunadb")
+    url = config.get_main_option("sqlalchemy.url")
     context.configure(
         url=url,
         target_metadata=target_metadata,
