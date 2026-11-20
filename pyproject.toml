@@ -22,4 +22,5 @@ dependencies = [
     "kaggle>=2.2.5",
     "asyncpg>=0.32.0",
     "bcrypt>=5.0.0",
+    "passlib>=1.7.4",
 ]
